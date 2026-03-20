@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAYO 逻辑力测试</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1c2b4a;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .page {
+      display: none;
+      padding: 24px 20px 36px;
+      min-height: 100vh;
+    }
+    .page.active { display: block; }
+    .hero {
+      text-align: center;
+      padding-top: 20px;
+    }
+    .owl {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1c2b4a, #334e7d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 14px;
+      line-height: 1.35;
+    }
+    p.sub {
+      margin: 0 auto 22px;
+      color: #5c6b88;
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 360px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: #ff8a00;
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-secondary {
+      background: #eef2f7;
+      color: #1c2b4a;
+      margin-top: 12px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e8edf4;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 8px 20px rgba(28,43,74,0.05);
+    }
+    .review {
+      font-size: 14px;
+      color: #44526c;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .review:last-child { margin-bottom: 0; }
+    .progress-wrap {
+      margin: 10px 0 18px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #edf2f8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, #22c55e, #7ad67a);
+      transition: width 0.25s ease;
+    }
+    .question-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .tip {
+      color: #66758f;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #dbe5f0;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .option.selected {
+      border-color: #ff8a00;
+      background: #fff7ed;
+    }
+    .score-box {
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+    .score-ring {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(#ff8a00 0 72%, #edf2f8 72% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-inner {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .score-label {
+      font-size: 13px;
+      color: #74829a;
+      margin-top: 6px;
+    }
+    .bullet {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #44526c;
+      line-height: 1.6;
+    }
+    .bullet span:first-child {
+      color: #22c55e;
+      font-weight: 700;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #8a97ac;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+    .day-list {
+      margin-top: 14px;
+    }
+    .day-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e6edf5;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #44526c;
+    }
+    .price {
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+      margin: 10px 0 4px;
+      color: #1c2b4a;
+    }
+    .price-sub {
+      text-align: center;
+      color: #7a8699;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #c96a00;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="owl">🦉</div>
+        <h1>7天让孩子<br>逻辑力开窍</h1>
+        <p class="sub">每天10分钟，AI陪练。先用30秒，测一下孩子现在的逻辑力水平。</p >
+        <button class="btn btn-primary" onclick="startTest()">免费测一下孩子逻辑力</button>
+        <button class="btn btn-secondary">已有账号，继续训练</button>
+      </div>
+      <div class="card">
+        <div class="review">“测完以后，我才发现孩子不是不聪明，而是没被训练过思考。” —— 家长A</div>
+        <div class="review">“孩子居然愿意主动玩，和刷题的感觉完全不一样。” —— 家长B</div>
+        <div class="review">“最重要的是，我终于知道该怎么帮助孩子了。” —— 家长C</div>
+      </div>
+      <div class="footer-note">MVP演示版：你可以先用这个页面跑第一批测试用户，再慢慢升级成真正的 Skill。</div>
+    </section>
+
+    <section class="page" id="page-test">
+      <div class="badge">逻辑力测试 · 30秒</div>
+      <h2 id="question-counter">第 1 题 / 共 3 题</h2>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      </div>
+      <div class="card">
+        <div class="question-title" id="question-title"></div>
+        <div class="tip" id="question-tip">请选择你认为正确的答案</div>
+        <div id="options"></div>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>下一题</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-result">
+      <div class="badge">测评结果</div>
+      <h2>你的孩子逻辑力<br>处于可提升阶段</h2>
+      <div class="score-box">
+        <div class="score-ring">
+          <div class="score-inner">
+            <div class="score-num" id="score-num">72</div>
+            <div class="score-label">逻辑力评分</div>
+          </div>
+        </div>
+        <p class="sub" style="margin-bottom:10px;">超过 <strong id="score-percent">65%</strong> 的同龄孩子</p >
+      </div>
+      <div class="card">
+        <div class="bullet"><span>✓</span><span>孩子具备一定观察力基础，但还需要持续训练。</span></div>
+        <div class="bullet"><span>✓</span><span>如果现在开始系统训练，提升会更明显。</span></div>
+        <div class="bullet"><span>✓</span><span>建议进入 7 天训练计划，帮助孩子形成“主动思考”的习惯。</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('page-offer')">立即解锁7天训练（¥49）</button>
+      <button class="btn btn-secondary" onclick="restartTest()">重新测试一次</button>
+    </section>
+
+    <section class="page" id="page-offer">
+      <div class="badge">7天训练计划</div>
+      <h2>每天10分钟<br>让孩子开始主动思考</h2>
+      <div class="price">¥49</div>
+      <div class="price-sub">首发体验价｜后续可升级会员</div>
+      <div class="card">
+        <div class="bullet"><span>✓</span><span>7天逻辑力训练任务</span></div>
+        <div class="bullet"><span>✓</span><span>猫头鹰导师全程陪练反馈</span></div>
+        <div class="bullet"><span>✓</span><span>第7天成长评估报告</span></div>
+      </div>
+      <div class="day-list">
+        <div class="day-item">Day1：观察力觉醒</div>
+        <div class="day-item">Day2：分类能力训练</div>
+        <div class="day-item">Day3：推理能力入门</div>
+        <div class="day-item">Day4：结构思维训练</div>
+        <div class="day-item">Day5：反应速度挑战</div>
+        <div class="day-item">Day6：综合AI对战</div>
+        <div class="day-item">Day7：终极测评与报告</div>
+      </div>
+      <button class="btn btn-primary" onclick="fakePay()">立即购买并开始训练</button>
+      <button class="btn btn-secondary" onclick="showPage('page-result')">我再看看</button>
+      <div class="footer-note">正式上线时，把这个按钮替换成微信支付、Stripe 或 LINE Pay 即可。</div>
+    </section>
+
+    <section class="page" id="page-success">
+      <div class="hero">
+        <div class="owl">🎉</div>
+        <h2>太好了，已成功开通</h2>
+        <p class="sub">现在你已经完成了第一个可收钱的 MVP 页面。下一步只要接上真实支付，就能开始测试第一批用户。</p >
+        <button class="btn btn-primary">开始 Day1 训练</button>
+        <button class="btn btn-secondary" onclick="restartTest()">返回首页</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        title: '题1：找规律：🔺 🔵 🔺 🔵 🔺 ？',
+        options: ['🔺', '🔵', '🟩'],
+        correct: 1,
+        tip: '观察前面的排列顺序，找出下一个图形。'
+      },
+      {
+        title: '题2：下面哪个不是同一类？',
+        options: ['苹果', '香蕉', '葡萄', '汽车'],
+        correct: 3,
+        tip: '看看谁和其他三个不属于同一类。'
+      },
+      {
+        title: '题3：小明比小红高，小红比小刚高，谁最高？',
+        options: ['小明', '小红', '小刚'],
+        correct: 0,
+        tip: '这是一个很基础的推理题。'
+      }
+    ];
+
+    let current = 0;
+    let answers = [];
+    let selected = null;
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function startTest() {
+      current = 0;
+      answers = [];
+      selected = null;
+      renderQuestion();
+      showPage('page-test');
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('question-counter').innerText = `第 ${current + 1} 题 / 共 ${questions.length} 题`;
+      document.getElementById('question-title').innerText = q.title;
+      document.getElementById('question-tip').innerText = q.tip;
+      document.getElementById('progress').style.width = `${((current + 1) / questions.length) * 100}%`;
+      const optionsEl = document.getElementById('options');
+      optionsEl.innerHTML = '';
+      document.getElementById('next-btn').disabled = true;
+      selected = null;
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.innerText = opt;
+        btn.onclick = () => selectOption(index, btn);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(index, btnEl) {
+      selected = index;
+      document.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      btnEl.classList.add('selected');
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      answers.push(selected);
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let correctCount = answers.filter((ans, i) => ans === questions[i].correct).length;
+      let score = 60 + correctCount * 12;
+      let percent = 55 + correctCount * 10;
+      document.getElementById('score-num').innerText = score;
+      document.getElementById('score-percent').innerText = percent + '%';
+      document.querySelector('.score-ring').style.background = `conic-gradient(#ff8a00 0 ${score}%, #edf2f8 ${score}% 100%)`;
+      showPage('page-result');
+    }
+
+    function restartTest() {
+      showPage('page-home');
+    }
+
+    function fakePay() {
+      showPage('page-success');
+    }
+  </script>
+</body>
+</html>
