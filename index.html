@@ -236,15 +236,15 @@
         <div class="owl">🦉</div>
         <h1>7天让孩子<br>逻辑力开窍</h1>
         <p class="sub">每天10分钟，AI陪练。先用30秒，测一下孩子现在的逻辑力水平。</p >
-        <button class="btn btn-primary" onclick="startTest()">免费测一下孩子逻辑力</button>
-        <button class="btn btn-secondary">已有账号，继续训练</button>
+        <button class="btn btn-primary" onclick="startTest()">30秒免费测评</button>
+        <button class="btn btn-secondary"></button>
       </div>
       <div class="card">
         <div class="review">“测完以后，我才发现孩子不是不聪明，而是没被训练过思考。” —— 家长A</div>
         <div class="review">“孩子居然愿意主动玩，和刷题的感觉完全不一样。” —— 家长B</div>
         <div class="review">“最重要的是，我终于知道该怎么帮助孩子了。” —— 家长C</div>
       </div>
-      <div class="footer-note">MVP演示版：你可以先用这个页面跑第一批测试用户，再慢慢升级成真正的 Skill。</div>
+      <div class="footer-note">适合 5–12 岁孩子的逻辑力测试与训练入口</div>
     </section>
 
     <section class="page" id="page-test">
@@ -263,7 +263,7 @@
 
     <section class="page" id="page-result">
       <div class="badge">测评结果</div>
-      <h2>你的孩子逻辑力<br>处于可提升阶段</h2>
+      <h2>你的孩子逻辑力评估结果<br>处于可提升阶段</h2>
       <div class="score-box">
         <div class="score-ring">
           <div class="score-inner">
@@ -274,11 +274,11 @@
         <p class="sub" style="margin-bottom:10px;">超过 <strong id="score-percent">65%</strong> 的同龄孩子</p >
       </div>
       <div class="card">
-        <div class="bullet"><span>✓</span><span>孩子具备一定观察力基础，但还需要持续训练。</span></div>
-        <div class="bullet"><span>✓</span><span>如果现在开始系统训练，提升会更明显。</span></div>
-        <div class="bullet"><span>✓</span><span>建议进入 7 天训练计划，帮助孩子形成“主动思考”的习惯。</span></div>
+        <div class="bullet"><span>✓</span><span>优势：观察规律能力较好</span></div>
+        <div class="bullet"><span>✓</span><span>短板：推理连续性有待提升</span></div>
+        <div class="bullet"><span>✓</span><span>建议：通过7天训练强化逻辑思维路径</span></div>
       </div>
-      <button class="btn btn-primary" onclick="showPage('page-offer')">立即解锁7天训练（¥49）</button>
+      <button class="btn btn-primary" onclick="showPage('page-offer')">先试7天（¥49）</button>
       <button class="btn btn-secondary" onclick="restartTest()">重新测试一次</button>
     </section>
 
@@ -301,7 +301,7 @@
         <div class="day-item">Day6：综合AI对战</div>
         <div class="day-item">Day7：终极测评与报告</div>
       </div>
-      <button class="btn btn-primary" onclick="fakePay()">立即购买并开始训练</button>
+      <button class="btn btn-primary" onclick="fakePay()">开始7天训练</button>
       <button class="btn btn-secondary" onclick="showPage('page-result')">我再看看</button>
       <div class="footer-note">正式上线时，把这个按钮替换成微信支付、Stripe 或 LINE Pay 即可。</div>
     </section>
@@ -309,8 +309,8 @@
     <section class="page" id="page-success">
       <div class="hero">
         <div class="owl">🎉</div>
-        <h2>太好了，已成功开通</h2>
-        <p class="sub">现在你已经完成了第一个可收钱的 MVP 页面。下一步只要接上真实支付，就能开始测试第一批用户。</p >
+        <h2>开通成功</h2>
+        <p class="sub">现在开始 Day1：观察力觉醒</p >
         <button class="btn btn-primary">开始 Day1 训练</button>
         <button class="btn btn-secondary" onclick="restartTest()">返回首页</button>
       </div>
